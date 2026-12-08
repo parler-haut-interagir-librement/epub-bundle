@@ -1,12 +1,33 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/epub-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
-## 0.1.1-alpha - 2026-11-18
+## 0.1.2-alpha - 2026-12-08
 
-The next version is 0.1.1-alpha.
+Documentation and development only.
+
+### Changed
+
+- [Messenger](doc/messenger.md) recommends `messenger:consume --concurrency` for books, which are slow handlers, now
+  that Symfony 8.2.0 no longer has the parent flush a child inside a handler (symfony/symfony#68459); it explains the
+  first message of each group after every restart, the connections multiplied by the size of the pool, separate
+  transports and workers for slow and urgent messages, `--time-limit`, and `--memory-limit`, which also stops the parent
+  past the limit.
+
+- The development requirements accept `phil/media-bundle` 0.3, the minor version of its main branch and no earlier one,
+  so that the package installs on its own beside that bundle.
+
+### Security
+
+- [FrankenPHP's worker mode](doc/messenger.md#frankenphps-worker-mode) asks for FrankenPHP 1.14.1 or later in worker
+  mode, a `worker` declared by its `file` without a `match` rule, a fixed `root` for `php_server`, and `random_int()` or
+  `Random\Randomizer` rather than `mt_rand()`, `rand()` or `shuffle()`, which a worker never seeds again.
+
+## 0.1.1-alpha - 2026-11-18
 
 ### Changed
 
