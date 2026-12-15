@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d5664a94d22ee499bdf121f8697cd29bf1012a7545fc07c1a2ce0598ea61c2ba -->
+<!-- phil-dev source-sha256=ea429f41264fece390a75c24878b6744e4af9d694af779a3353f53eed3342248 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,25 @@ Tous les changements notables de `phil/epub-bundle` sont consignés dans ce fich
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-15
 
-La prochaine version est la 0.1.2-alpha.
+### Sécurité
+
+- `MediaAssets` nomme une image ou une police de la médiathèque d'après le type trouvé dans ses octets,
+  `images/<id>-photo.png` pour une image PNG envoyée sous `photo.php.jpg`, jamais d'après l'extension du nom sous
+  lequel elle a été envoyée, et son nom est le nom sûr du média jusqu'à son premier point. Un chemin donné est toujours
+  vérifié par `phil/epub`, qui refuse un chemin absolu ou qui sort du livre par `..` (zip slip).
+- `DirectoryStorage` refuse un chemin sur un lecteur Windows, `C:/books/book.epub` ou `C:\book.epub`, comme il refuse
+  un autre chemin absolu.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/media-bundle` 0.5, la version mineure de sa branche principale, en
+  plus de la 0.4.
+- Les dépendances de développement acceptent `phil/media-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4 et de la 0.5.
+
+## 0.1.2-alpha - 2026-12-08
 
 Documentation et développement seulement.
 
