@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ea429f41264fece390a75c24878b6744e4af9d694af779a3353f53eed3342248 -->
+<!-- phil-dev source-sha256=d072997eb8a3f275b9e4daae354ae326f57febc84b432266e128743f89e660eb -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/epub-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/media-bundle` 0.7, la version mineure publiée le 2026-12-18, et aucune
+  plus ancienne.
+
+### Sécurité
+
+- [Le mode *worker* de FrankenPHP](doc/fr/messenger.md#le-mode-worker-de-frankenphp) demande FrankenPHP 1.14.2 ou plus
+  récent en mode *worker* : cette version corrige treize failles, dont une haute, pour un `root` bâti d'une valeur du
+  client, et trois dans le mode *worker*.
 
 ## 0.1.3-alpha - 2026-12-15
 
