@@ -6,6 +6,14 @@ All notable changes to `phil/epub-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.6-alpha - 2026-12-29
+
+### Security
+
+- [FrankenPHP's worker mode](doc/messenger.md#frankenphps-worker-mode) asks for FrankenPHP 1.14.3 or later in worker
+  mode: its notes list six flaws, three medium and three low, one of them in worker mode, on file systems that ignore
+  case. The page names the two that the installation avoids, which have no fix in the code.
+
 ## 0.1.5-alpha - 2026-12-26
 
 ### Security
